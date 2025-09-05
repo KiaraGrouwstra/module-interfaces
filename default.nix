@@ -33,8 +33,10 @@ in
         text =
           with pkgs;
           with lib;
+          # first pass: no `--eval`, ensuring requests files actually get created
+          # second pass: use `--eval`, printing the desired output to verify results
           ''
-            ${getExe watchexec} -w ${toString ./.} -- nix-instantiate --eval --strict ./. -A example.config.string-consumer.output --json "$@"
+            ${getExe watchexec} -w ${toString ./.} -- nix-instantiate --strict ./. -A example.config.string-consumer.output --json "$@" && nix-instantiate --eval --strict ./. -A example.config.string-consumer.output --json "$@"
           '';
       };
     in

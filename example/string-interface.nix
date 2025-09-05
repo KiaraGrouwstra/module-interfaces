@@ -25,5 +25,10 @@ in
         type = types.str;
       };
     };
+    files = files: {
+      options.hello = mkOption {
+        type = types.path;
+      };
+    };
   };
 }

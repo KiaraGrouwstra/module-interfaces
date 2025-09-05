@@ -22,6 +22,10 @@ in
             output = mkOption {
               type = deferredModule;
             };
+            files = mkOption {
+              type = deferredModule;
+              description = "feel free to use for any structure containing derivations";
+            };
             consumer = mkOption {
               type = optionType;
               readOnly = true;
@@ -36,7 +40,13 @@ in
                   output = mkOption {
                     type = submodule interface.config.output;
                     readOnly = true;
-                    default = (consumer.config.provider consumer.config.input).output;
+                    default = builtins.trace (builtins.toJSON consumer.config.files) (consumer.config.provider consumer.config.input)
+                    .output;
+                  };
+                  files = mkOption {
+                    type = submodule interface.config.files;
+                    readOnly = true;
+                    default = (consumer.config.provider consumer.config.input).files;
                   };
                 };
               });
@@ -52,6 +62,9 @@ in
                     };
                     output = mkOption {
                       type = submodule interface.config.output;
+                    };
+                    files = mkOption {
+                      type = submodule interface.config.files;
                     };
                   };
                 })
