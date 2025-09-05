@@ -6,11 +6,15 @@ in
   nixpkgs ? sources.nixpkgs,
 }:
 let
+  pkgs = import nixpkgs { };
   example = lib.evalModules {
     modules = [
       ./interface.nix
       ./example
     ];
+    specialArgs = {
+      inherit pkgs;
+    };
   };
   lib = import "${nixpkgs}/lib";
 in
