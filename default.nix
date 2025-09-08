@@ -30,7 +30,7 @@ in
           with pkgs;
           with lib;
           ''
-            ${getExe watchexec} -w ${toString ./.} -- nix-instantiate --eval --strict ./. -A example.config.string-consumer.output --json "$@"
+            ${getExe watchexec} -w ${toString ./.} -- nix-instantiate --eval --strict ./. -A example.config.string-consumer.other --json "$@"
           '';
       };
     in

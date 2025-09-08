@@ -18,6 +18,7 @@ in
       output.string =
         with lib;
         concatStringsSep "" (genList (_: provider.config.input.character) provider.config.input.length);
+      other.bar = "baz";
     };
   };
 }

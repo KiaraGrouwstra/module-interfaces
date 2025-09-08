@@ -22,6 +22,9 @@ in
             output = mkOption {
               type = deferredModule;
             };
+            other = mkOption {
+              type = deferredModule;
+            };
             consumer = mkOption {
               type = optionType;
               readOnly = true;
@@ -38,6 +41,11 @@ in
                     readOnly = true;
                     default = (consumer.config.provider consumer.config.input).output;
                   };
+                  other = mkOption {
+                    type = submodule interface.config.other;
+                    readOnly = true;
+                    default = (consumer.config.provider consumer.config.input).other;
+                  };
                 };
               });
             };
@@ -52,6 +60,9 @@ in
                     };
                     output = mkOption {
                       type = submodule interface.config.output;
+                    };
+                    other = mkOption {
+                      type = submodule interface.config.other;
                     };
                   };
                 })

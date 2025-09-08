@@ -25,5 +25,10 @@ in
         type = types.str;
       };
     };
+    other = other: {
+      options.bar = mkOption {
+        # type = types.raw;
+      };
+    };
   };
 }
